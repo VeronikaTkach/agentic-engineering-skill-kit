@@ -1,8 +1,19 @@
 # Agentic Engineering Skill Kit
 
-A portable skill library for agent-assisted software development.
+A portable, production-minded skill library for AI coding agents.
 
-This kit packages reusable agent skills, routing guidance, and roadmap documents for building production-minded agentic workflows around TypeScript, React, Next.js, PWA, Flutter, Dart, NestJS, PostgreSQL, Prisma, MCP, browser validation, security review, evaluation, observability, A2A, A2UI, and agentic commerce patterns.
+The kit combines 31 focused skills, a routing map, project instructions, review workflows, and a public read-only MCP server. It covers planning, TypeScript, React, Next.js, Astro, PWA, Flutter, NestJS, PostgreSQL, Prisma, testing, browser validation, security, observability, MCP, A2A, A2UI, agentic commerce, and technical SEO.
+
+## Choose Your Setup
+
+| Goal | Recommended setup |
+| --- | --- |
+| Let an agent discover and read skills without adding files to a project | Connect the [public MCP server](#public-mcp-server) |
+| Keep instructions versioned with a project | Add this repository as a [Git submodule](#option-1-git-submodule-recommended) |
+| Customize the skills for one project | [Vendor a copy](#option-2-vendor-a-copy) and commit it with the project |
+| Explore or contribute to the kit | Clone this repository directly |
+
+For implementation work, keeping the kit inside the project is the most predictable option: the agent can read the exact skill version used by the codebase. MCP is better for discovery, evaluation, and lightweight access.
 
 ## What's Included
 
@@ -11,53 +22,46 @@ This kit packages reusable agent skills, routing guidance, and roadmap documents
 - `AGENTS.template.md` - starter instructions for new projects.
 - `docs/` - roadmap documents.
 - `examples/` - usage examples.
+- `validation/` - reusable case definitions and validation guidance.
+- `mcp-server/` - the standalone read-only MCP Skill Server.
+- `render.yaml` - one-click Render Blueprint deployment.
 
 ## Skills
 
-- `spec-driven-development`
-- `react-enterprise-rules`
-- `frontend-production-review`
-- `nextjs-route-handler-proxy`
-- `pwa-rules`
-- `flutter-skill-router`
-- `flutter-apply-architecture-best-practices`
-- `flutter-build-responsive-layout`
-- `flutter-fix-layout-issues`
-- `flutter-implement-json-serialization`
-- `flutter-use-http-package`
-- `flutter-setup-declarative-routing`
-- `flutter-setup-localization`
-- `flutter-add-widget-preview`
-- `flutter-add-widget-test`
-- `flutter-add-integration-test`
-- `nestjs-backend-rules`
-- `database-design-rules`
-- `testing-patterns`
-- `browser-test-cases`
-- `typescript-code-review`
-- `code-review`
-- `agent-security-review`
-- `mcp-tool-consumption`
-- `observability-rules`
-- `a2a-agent-design`
-- `a2ui-patterns`
-- `agentic-commerce-rules`
+| Area | Skills |
+| --- | --- |
+| Planning | `spec-driven-development` |
+| Web frontend | `react-enterprise-rules`, `astro-framework-best-practices`, `nextjs-route-handler-proxy`, `pwa-rules` |
+| Flutter | `flutter-skill-router` plus 10 focused architecture, layout, data, routing, localization, preview, and testing skills |
+| Backend and data | `nestjs-backend-rules`, `database-design-rules` |
+| Testing and browser validation | `testing-patterns`, `browser-test-cases` |
+| Review | `typescript-code-review`, `frontend-production-review`, `staged-review`, `code-review`, `agent-security-review` |
+| Agent systems | `mcp-tool-consumption`, `observability-rules`, `a2a-agent-design`, `a2ui-patterns`, `agentic-commerce-rules` |
+| SEO | `music-artist-landing-seo` |
+
+See [`skill-library-map.md`](skill-library-map.md) for every skill, its trigger conditions, and recommended combinations.
 
 ## Use in a New Project
 
-### Option 1: Copy the Kit
+### Option 1: Git Submodule (Recommended)
 
 ```bash
-cp -R agent-skill-kit /path/to/my-project/agent-skill-kit
-cp /path/to/my-project/agent-skill-kit/AGENTS.template.md /path/to/my-project/AGENTS.md
-```
-
-### Option 2: Git Submodule
-
-```bash
+cd /path/to/my-project
 git submodule add https://github.com/VeronikaTkach/agentic-engineering-skill-kit.git agent-skill-kit
 cp agent-skill-kit/AGENTS.template.md AGENTS.md
 ```
+
+Update the kit later with:
+
+```bash
+git submodule update --remote agent-skill-kit
+git add agent-skill-kit
+git commit -m "Update agent skill kit"
+```
+
+### Option 2: Vendor a Copy
+
+Copy the repository contents into `agent-skill-kit/` in your project, excluding its `.git/` directory, then create `AGENTS.md` from `AGENTS.template.md`. Commit both paths with your project so agents and CI use the same version.
 
 Then tell your coding agent:
 
@@ -71,9 +75,9 @@ Note: these are project-local skills. If your agent runtime cannot invoke them a
 agent-skill-kit/skills/<skill-name>/SKILL.md
 ```
 
-## Public MCP Access
+## Public MCP Server
 
-The skill library is also available through its independent, public, read-only MCP Skill Server:
+The skill library is available through an independent, public, read-only MCP Skill Server. The deployed server currently exposes all 31 skills from `main`:
 
 ```text
 https://agentic-engineering-skill-kit-mcp.onrender.com/mcp
@@ -108,7 +112,7 @@ Limitations:
 
 - The public MCP server is read-only. It cannot write files, execute commands, access secrets, or read arbitrary filesystem paths.
 - It exposes only the bundled skill content, routing map, and deterministic recommendations.
-- It is hosted on Render Free, so the first request after inactivity can take 30-90 seconds while the service wakes up.
+- It is hosted on Render Free, so the first request after inactivity can take up to about 50 seconds while the service wakes up.
 - Availability is best-effort for demonstration and experimentation. For production workflows, vendor the kit into your project or deploy your own MCP server.
 - Client configuration differs across Claude, Cursor, Codex, and other MCP clients. Use the endpoint above with any client that supports Streamable HTTP MCP servers.
 
@@ -262,4 +266,4 @@ For pure Dart tooling workflows such as package conflict resolution, static anal
 
 Current version: `0.3.0`
 
-This is an initial course-derived kit. It should be tested on real project cases before treating it as stable.
+The core TypeScript full-stack workflow and public MCP transport have been exercised on a real validation project. Flutter and PWA rules are available but still need broader real-project validation. Treat the kit as a public beta and keep project-specific architectural and security decisions explicit.

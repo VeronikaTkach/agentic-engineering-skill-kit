@@ -1,0 +1,11 @@
+{
+  "skill": "flutter-fix-layout-issues",
+  "positive": [
+    {"id": "renderflex", "input": "Fix the RenderFlex overflow when the keyboard opens in Flutter.", "expected": "trigger"},
+    {"id": "unbounded", "input": "Flutter says Vertical viewport was given unbounded height.", "expected": "trigger"}
+  ],
+  "negative": [
+    {"id": "new_responsive", "input": "Design a responsive Flutter dashboard from scratch.", "expected": "prefer_flutter-build-responsive-layout"},
+    {"id": "api", "input": "Handle a 401 from our Flutter API client.", "expected": "do_not_trigger"}
+  ]
+}

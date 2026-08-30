@@ -1,0 +1,11 @@
+{
+  "skill": "flutter-implement-json-serialization",
+  "positive": [
+    {"id": "dto", "input": "Add typed JSON mapping for this Flutter API response.", "expected": "trigger"},
+    {"id": "generator", "input": "Update our json_serializable models for the changed backend schema.", "expected": "trigger"}
+  ],
+  "negative": [
+    {"id": "request_only", "input": "Add timeout and retry behavior to an existing typed API call.", "expected": "prefer_flutter-use-http-package"},
+    {"id": "typescript", "input": "Create a TypeScript Zod schema.", "expected": "do_not_trigger"}
+  ]
+}

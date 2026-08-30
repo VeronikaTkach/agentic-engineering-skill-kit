@@ -1,0 +1,11 @@
+{
+  "skill": "flutter-use-http-package",
+  "positive": [
+    {"id": "rest", "input": "Implement authenticated REST calls in this Flutter app using its existing Dio client.", "expected": "trigger"},
+    {"id": "network_errors", "input": "Add timeout, cancellation, and typed network errors to our Flutter API client.", "expected": "trigger"}
+  ],
+  "negative": [
+    {"id": "json_only", "input": "Write fromJson and toJson for this Dart model without networking.", "expected": "do_not_trigger"},
+    {"id": "backend", "input": "Create a REST endpoint in NestJS.", "expected": "do_not_trigger"}
+  ]
+}

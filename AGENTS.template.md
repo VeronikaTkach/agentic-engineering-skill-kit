@@ -44,6 +44,17 @@ Use the narrowest relevant skill:
 - `frontend-production-review` for senior frontend production reviews with architecture, code quality, tests, and performance sections.
 - `nextjs-route-handler-proxy` for Next.js App Router route handlers that proxy backend APIs and keep `API_URL` server-side.
 - `pwa-rules` for PWA manifest, service workers, cache strategy, offline UX, installability, and update behavior.
+- `flutter-skill-router` as the entry point for broad, new, or multi-area Flutter application work.
+- `flutter-apply-architecture-best-practices` for Flutter feature boundaries, state ownership, repositories, and substantial refactors.
+- `flutter-build-responsive-layout` for adaptive Flutter UI across mobile, tablet, foldable, web, and desktop sizes.
+- `flutter-fix-layout-issues` for Flutter overflow, unbounded constraints, ParentData, keyboard, and inset failures.
+- `flutter-implement-json-serialization` for typed Flutter/Dart API models and JSON mapping.
+- `flutter-use-http-package` for Flutter REST clients and transport error handling, regardless of whether the project uses `http`, Dio, or another established client.
+- `flutter-setup-declarative-routing` for Flutter Router API, go_router, nested navigation, and deep links.
+- `flutter-setup-localization` for Flutter ARB resources, generated localization, plurals, and locale formatting.
+- `flutter-add-widget-preview` for isolated Flutter Widget Previewer states.
+- `flutter-add-widget-test` for Flutter WidgetTester rendering and interaction tests.
+- `flutter-add-integration-test` for Flutter cross-screen flows on devices, emulators, simulators, or browsers.
 - `nestjs-backend-rules` for NestJS backend code.
 - `database-design-rules` for PostgreSQL, Prisma, Supabase, schema, migrations, indexes.
 - `testing-patterns` for unit, integration, e2e, Playwright, and regression test strategy.
@@ -65,12 +76,13 @@ For new features:
 2. Use implementation skills for the affected layer.
 3. Use `nextjs-route-handler-proxy` when the feature touches Next.js App Router proxy routes.
 4. Use `pwa-rules` when the feature touches installability, service workers, cache storage, offline behavior, or app update UX.
-5. Use `testing-patterns`.
-6. Use `browser-test-cases` when validating saved browser scenarios.
-7. Use `typescript-code-review`.
-8. Use `frontend-production-review` for senior frontend production reviews.
-9. Use `agent-security-review` when sensitive data, permissions, tools, production, or external actions are involved.
-10. Use `code-review` before merge.
+5. For Flutter work, use `flutter-skill-router` when routing is unclear or multiple Flutter concerns are involved, then read only the selected narrow Flutter skills.
+6. Use `testing-patterns`.
+7. Use `browser-test-cases` when validating saved browser scenarios.
+8. Use `typescript-code-review` for TypeScript changes; do not apply it to Dart code.
+9. Use `frontend-production-review` for senior web frontend production reviews.
+10. Use `agent-security-review` when sensitive data, permissions, tools, production, or external actions are involved.
+11. Use `code-review` before merge.
 
 ## Guardrails
 

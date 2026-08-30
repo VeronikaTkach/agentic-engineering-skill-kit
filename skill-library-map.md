@@ -93,6 +93,59 @@ Best for:
 - Lighthouse PWA checks
 - browser/device validation
 
+## Flutter Implementation
+
+### flutter-skill-router
+
+Use as the entry point for broad, new, or multi-area Flutter work when the correct specialist is not already obvious.
+
+Best for:
+
+- classifying Flutter requests
+- selecting target platforms and verification scope
+- combining architecture, UI, data, routing, localization, and test skills
+- routing Flutter web PWA and sensitive-data work to cross-cutting skills
+
+### flutter-apply-architecture-best-practices
+
+Use for Flutter project structure, feature boundaries, state ownership, repositories, dependency injection, or substantial refactoring.
+
+### flutter-build-responsive-layout
+
+Use for adaptive Flutter layouts across mobile, tablet, foldable, web, and desktop windows.
+
+### flutter-fix-layout-issues
+
+Use for concrete Flutter layout failures such as RenderFlex overflow, unbounded constraints, ParentData errors, or keyboard/inset breakage.
+
+### flutter-implement-json-serialization
+
+Use for typed API DTOs, manual JSON mapping, generator-based serialization, and parsing failure behavior.
+
+### flutter-use-http-package
+
+Use for Flutter REST networking with the project's existing client, including authentication headers, timeouts, cancellation, retries, and typed transport errors.
+
+### flutter-setup-declarative-routing
+
+Use for Router API, go_router, nested navigation, redirects, browser history, and mobile deep links.
+
+### flutter-setup-localization
+
+Use for ARB resources, generated localizations, locale selection, plurals, formatting, and localization tests.
+
+### flutter-add-widget-preview
+
+Use for Flutter Widget Previewer states and isolated visual fixtures.
+
+### flutter-add-widget-test
+
+Use for focused WidgetTester rendering, state, validation, accessibility, and interaction tests.
+
+### flutter-add-integration-test
+
+Use for cross-screen Flutter journeys on a real device, emulator, simulator, or browser.
+
 ## SEO and Search
 
 ### music-artist-landing-seo
@@ -325,6 +378,19 @@ Best for:
 6. `typescript-code-review`
 7. `code-review`
 
+## Flutter App or Feature
+
+1. `spec-driven-development` for a broad or unclear product change
+2. `flutter-skill-router` to classify multi-area Flutter work
+3. selected narrow Flutter implementation skills
+4. `pwa-rules` only for Flutter web installability, service worker, cache, offline, or update behavior
+5. `testing-patterns` to choose test levels
+6. `flutter-add-widget-test` and/or `flutter-add-integration-test` to implement Flutter tests
+7. `agent-security-review` if auth, tokens, sensitive local data, permissions, payments, push, or production services are involved
+8. `code-review`
+
+Do not apply `typescript-code-review` to Dart code. Use official Dart skills when installed for pure Dart analyzer, dependency, documentation, FFI, or Dart-only unit-test workflows.
+
 ## Backend Endpoint
 
 1. `spec-driven-development`
@@ -429,3 +495,5 @@ Use protocol-specific skills only when the protocol is part of the problem:
 - A2A for agent delegation.
 - A2UI for generated UI.
 - Agentic commerce for transactions.
+
+For Flutter, use `flutter-skill-router` only when routing is useful. If the request names one narrow concern, load that specialist directly.

@@ -1,0 +1,11 @@
+{
+  "skill": "flutter-setup-declarative-routing",
+  "positive": [
+    {"id": "router", "input": "Set up authenticated deep links and nested navigation in our Flutter app.", "expected": "trigger"},
+    {"id": "web_history", "input": "Fix Flutter web refresh and browser back behavior with go_router.", "expected": "trigger"}
+  ],
+  "negative": [
+    {"id": "button", "input": "Make this Flutter button navigate to the already configured named route.", "expected": "do_not_trigger"},
+    {"id": "nextjs", "input": "Create a Next.js route handler.", "expected": "do_not_trigger"}
+  ]
+}

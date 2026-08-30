@@ -1,0 +1,11 @@
+{
+  "skill": "flutter-add-widget-preview",
+  "positive": [
+    {"id": "preview", "input": "Add Widget Previewer states for this Flutter product card.", "expected": "trigger"},
+    {"id": "variants", "input": "Create Flutter previews for dark mode, long text, and loading states.", "expected": "trigger"}
+  ],
+  "negative": [
+    {"id": "widget_test", "input": "Test that tapping this Flutter button calls onSubmit.", "expected": "prefer_flutter-add-widget-test"},
+    {"id": "storybook", "input": "Add a Storybook story for this React component.", "expected": "do_not_trigger"}
+  ]
+}

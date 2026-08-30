@@ -2,7 +2,7 @@
 
 A portable skill library for agent-assisted software development.
 
-This kit packages reusable agent skills, routing guidance, and roadmap documents for building production-minded agentic workflows around TypeScript, React, Next.js, PWA, NestJS, PostgreSQL, Prisma, MCP, browser validation, security review, evaluation, observability, A2A, A2UI, and agentic commerce patterns.
+This kit packages reusable agent skills, routing guidance, and roadmap documents for building production-minded agentic workflows around TypeScript, React, Next.js, PWA, Flutter, Dart, NestJS, PostgreSQL, Prisma, MCP, browser validation, security review, evaluation, observability, A2A, A2UI, and agentic commerce patterns.
 
 ## What's Included
 
@@ -19,6 +19,17 @@ This kit packages reusable agent skills, routing guidance, and roadmap documents
 - `frontend-production-review`
 - `nextjs-route-handler-proxy`
 - `pwa-rules`
+- `flutter-skill-router`
+- `flutter-apply-architecture-best-practices`
+- `flutter-build-responsive-layout`
+- `flutter-fix-layout-issues`
+- `flutter-implement-json-serialization`
+- `flutter-use-http-package`
+- `flutter-setup-declarative-routing`
+- `flutter-setup-localization`
+- `flutter-add-widget-preview`
+- `flutter-add-widget-test`
+- `flutter-add-integration-test`
 - `nestjs-backend-rules`
 - `database-design-rules`
 - `testing-patterns`
@@ -148,6 +159,24 @@ Implement the approved spec. Use react-enterprise-rules for frontend, nestjs-bac
 Use pwa-rules for this PWA work. Cover manifest, service worker strategy, offline/online UX, cache invalidation, app update behavior, installability, Lighthouse checks, and browser/device testing.
 ```
 
+### Start Flutter Work
+
+```text
+Use flutter-skill-router for this Flutter task. Determine the target platforms and affected concerns, then read only the narrow Flutter skills required. Preserve the project's existing architecture and packages unless a change is justified.
+```
+
+### Implement a Flutter Feature
+
+```text
+Implement the approved Flutter feature. Start with flutter-skill-router, then use the selected architecture, layout, networking, serialization, routing, localization, preview, widget-test, or integration-test skills. Run formatting, analysis, and relevant tests. Report target platforms not exercised.
+```
+
+### Diagnose a Flutter Layout Bug
+
+```text
+Use flutter-fix-layout-issues to reproduce and diagnose this Flutter layout failure from the parent constraints. Add a focused regression widget test when possible and verify nearby viewport and text-scale states.
+```
+
 ### Senior Frontend Production Review
 
 ```text
@@ -192,15 +221,22 @@ For new features:
 2. Use implementation skills for affected layers.
 3. Use `nextjs-route-handler-proxy` when a Next.js App Router project proxies backend APIs through route handlers.
 4. Use `pwa-rules` when the app is installable, offline-capable, or uses service workers/cache storage.
-5. Use `testing-patterns`.
-6. Use `browser-test-cases` when validating saved browser scenarios.
-7. Use `typescript-code-review`.
-8. Use `frontend-production-review` for senior frontend production reviews.
-9. Use `agent-security-review` when sensitive data, permissions, tools, production, or external actions are involved.
-10. Use `code-review` before merge.
+5. Use `flutter-skill-router` for broad or multi-area Flutter work, then load only the selected Flutter skills.
+6. Use `testing-patterns`.
+7. Use `browser-test-cases` when validating saved browser scenarios.
+8. Use `typescript-code-review` for TypeScript, not Dart.
+9. Use `frontend-production-review` for senior web frontend production reviews.
+10. Use `agent-security-review` when sensitive data, permissions, tools, production, or external actions are involved.
+11. Use `code-review` before merge.
+
+## Flutter and Dart Upstream
+
+The Flutter skill names and task boundaries are adapted from the official [Flutter Agent Plugins](https://github.com/flutter/agent-plugins). The instructions in this kit are independently written to preserve project conventions, avoid forcing one architecture or package, and integrate with this kit's specification, testing, security, PWA, and review workflows.
+
+For pure Dart tooling workflows such as package conflict resolution, static analysis, code documentation, FFI, or Dart-only unit tests, install or use the official [Dart skills](https://github.com/dart-lang/skills). When the official Flutter plugin is installed, do not install a duplicate Dart skill set into the same agent environment.
 
 ## Status
 
-Current version: `0.1.0`
+Current version: `0.2.0`
 
 This is an initial course-derived kit. It should be tested on real project cases before treating it as stable.

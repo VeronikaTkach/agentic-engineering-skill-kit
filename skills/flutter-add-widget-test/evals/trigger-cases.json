@@ -1,0 +1,11 @@
+{
+  "skill": "flutter-add-widget-test",
+  "positive": [
+    {"id": "interaction", "input": "Add a Flutter widget test for form validation and submit state.", "expected": "trigger"},
+    {"id": "responsive_test", "input": "Write a WidgetTester regression test for this narrow-width overflow.", "expected": "trigger"}
+  ],
+  "negative": [
+    {"id": "device_flow", "input": "Test camera permission and upload on an Android emulator.", "expected": "prefer_flutter-add-integration-test"},
+    {"id": "dart_unit", "input": "Unit test this pure Dart price calculator.", "expected": "do_not_trigger"}
+  ]
+}

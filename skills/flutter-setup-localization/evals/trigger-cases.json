@@ -1,0 +1,11 @@
+{
+  "skill": "flutter-setup-localization",
+  "positive": [
+    {"id": "setup", "input": "Add English and Greek localization to this Flutter app with ARB files.", "expected": "trigger"},
+    {"id": "plural", "input": "Fix plural and currency formatting in our generated Flutter localizations.", "expected": "trigger"}
+  ],
+  "negative": [
+    {"id": "translate_copy", "input": "Translate this paragraph into Greek.", "expected": "do_not_trigger"},
+    {"id": "react_i18n", "input": "Set up react-i18next.", "expected": "do_not_trigger"}
+  ]
+}

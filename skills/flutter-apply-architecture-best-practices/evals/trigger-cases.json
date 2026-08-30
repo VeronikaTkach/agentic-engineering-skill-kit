@@ -1,0 +1,11 @@
+{
+  "skill": "flutter-apply-architecture-best-practices",
+  "positive": [
+    {"id": "new_feature", "input": "Structure a new orders feature in our Riverpod Flutter app.", "expected": "trigger"},
+    {"id": "refactor", "input": "Refactor this Flutter screen so widgets no longer own API and business logic.", "expected": "trigger"}
+  ],
+  "negative": [
+    {"id": "overflow", "input": "Fix a RenderFlex overflow without changing the feature architecture.", "expected": "do_not_trigger"},
+    {"id": "nestjs", "input": "Design a NestJS module architecture.", "expected": "do_not_trigger"}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "skill": "flutter-build-responsive-layout",
+  "positive": [
+    {"id": "adaptive", "input": "Make this Flutter screen adapt from phone to tablet and desktop widths.", "expected": "trigger"},
+    {"id": "large_text", "input": "Review this Flutter form for narrow windows and 200 percent text scaling.", "expected": "trigger"}
+  ],
+  "negative": [
+    {"id": "specific_error", "input": "Diagnose this exact unbounded viewport exception.", "expected": "prefer_flutter-fix-layout-issues"},
+    {"id": "css", "input": "Add CSS container queries to this site.", "expected": "do_not_trigger"}
+  ]
+}

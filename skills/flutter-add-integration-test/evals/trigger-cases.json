@@ -1,0 +1,11 @@
+{
+  "skill": "flutter-add-integration-test",
+  "positive": [
+    {"id": "checkout", "input": "Add a Flutter integration_test for the complete checkout flow on Android.", "expected": "trigger"},
+    {"id": "deep_link", "input": "Verify this Flutter deep link opens the correct screen on iOS and web.", "expected": "trigger"}
+  ],
+  "negative": [
+    {"id": "widget", "input": "Test one Flutter widget with fake repository data.", "expected": "prefer_flutter-add-widget-test"},
+    {"id": "playwright", "input": "Run this Playwright test for a React app.", "expected": "do_not_trigger"}
+  ]
+}

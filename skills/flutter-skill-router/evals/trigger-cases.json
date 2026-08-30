@@ -1,0 +1,11 @@
+{
+  "skill": "flutter-skill-router",
+  "positive": [
+    {"id": "new_app", "input": "Build a Flutter app with login, API data, routing, localization, and tests.", "expected": "trigger"},
+    {"id": "broad_feature", "input": "Plan and implement an offline-capable checkout feature in our Flutter mobile app.", "expected": "trigger"}
+  ],
+  "negative": [
+    {"id": "single_layout_bug", "input": "Fix this RenderFlex overflow in Flutter.", "expected": "prefer_narrow_skill"},
+    {"id": "react_app", "input": "Build this responsive dashboard in React.", "expected": "do_not_trigger"}
+  ]
+}

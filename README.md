@@ -73,16 +73,16 @@ agent-skill-kit/skills/<skill-name>/SKILL.md
 
 ## Public MCP Access
 
-The skill library is also available through a public, read-only MCP Skill Server:
+The skill library is also available through its independent, public, read-only MCP Skill Server:
 
 ```text
-https://ai-product-factory-mcp.onrender.com/mcp
+https://agentic-engineering-skill-kit-mcp.onrender.com/mcp
 ```
 
 Health check:
 
 ```text
-https://ai-product-factory-mcp.onrender.com/health
+https://agentic-engineering-skill-kit-mcp.onrender.com/health
 ```
 
 Use this option when your agent client supports the MCP Streamable HTTP transport and you want to discover or retrieve skills without vendoring the kit into a project.
@@ -91,8 +91,8 @@ Available tools:
 
 - `list_skills` - list available skills and metadata.
 - `get_skill` - retrieve a specific skill by id.
-- `recommend_skills` - recommend skills for a project or business idea context.
-- `score_readiness` - compute a simple readiness score for generated blueprint artifacts.
+- `recommend_skills` - recommend skills for a free-form software task.
+- `get_skill_library_map` - retrieve the library-wide routing map and workflows.
 
 Example client setup, adapted to your MCP-compatible tool:
 
@@ -100,17 +100,40 @@ Example client setup, adapted to your MCP-compatible tool:
 {
   "name": "agentic-engineering-skill-kit",
   "transport": "streamable-http",
-  "url": "https://ai-product-factory-mcp.onrender.com/mcp"
+  "url": "https://agentic-engineering-skill-kit-mcp.onrender.com/mcp"
 }
 ```
 
 Limitations:
 
 - The public MCP server is read-only. It cannot write files, execute commands, access secrets, or read arbitrary filesystem paths.
-- It exposes only the bundled skill content and lightweight recommendation/scoring tools.
+- It exposes only the bundled skill content, routing map, and deterministic recommendations.
 - It is hosted on Render Free, so the first request after inactivity can take 30-90 seconds while the service wakes up.
 - Availability is best-effort for demonstration and experimentation. For production workflows, vendor the kit into your project or deploy your own MCP server.
 - Client configuration differs across Claude, Cursor, Codex, and other MCP clients. Use the endpoint above with any client that supports Streamable HTTP MCP servers.
+
+### Run the MCP Server Locally
+
+```bash
+npm install --prefix mcp-server
+npm run build --prefix mcp-server
+npm start --prefix mcp-server
+```
+
+Local endpoints:
+
+```text
+http://localhost:3001/mcp
+http://localhost:3001/health
+```
+
+### Deploy the MCP Server to Render
+
+The root `render.yaml` defines a standalone Render Web Service. Connect this repository as a Render Blueprint or use the deployment button:
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/VeronikaTkach/agentic-engineering-skill-kit)
+
+Render reads the skills directly from this repository. With auto-deploy enabled, every push to `main` rebuilds the server and publishes the current skill set.
 
 ## Optional Project Context
 
@@ -237,6 +260,6 @@ For pure Dart tooling workflows such as package conflict resolution, static anal
 
 ## Status
 
-Current version: `0.2.0`
+Current version: `0.3.0`
 
 This is an initial course-derived kit. It should be tested on real project cases before treating it as stable.

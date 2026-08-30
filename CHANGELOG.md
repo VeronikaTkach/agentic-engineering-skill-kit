@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- Added an independent, read-only MCP server for the skill kit.
+- Added generic task-based skill recommendations and library-map retrieval.
+- Added Render Blueprint configuration for standalone deployment.
+- Added MCP store, routing, and path-boundary tests.
+
 ## 0.2.0
 
 - Added `flutter-skill-router` as the entry point for broad and multi-area Flutter work.

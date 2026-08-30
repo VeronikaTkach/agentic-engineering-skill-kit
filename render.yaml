@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: agentic-engineering-skill-kit-mcp
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: main
+    buildCommand: npm ci --prefix mcp-server && npm run build --prefix mcp-server
+    startCommand: npm start --prefix mcp-server
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: MCP_SERVER_NAME
+        value: agentic-engineering-skill-kit
+      - key: MCP_LOG_LEVEL
+        value: info
+      - key: RATE_LIMIT_REQUESTS_PER_MINUTE
+        value: 60

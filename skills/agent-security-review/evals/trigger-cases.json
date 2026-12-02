@@ -30,6 +30,31 @@
       "id": "auth_stub_001",
       "input": "Review this header-based auth stub before using it in a NestJS app.",
       "expected": "trigger"
+    },
+    {
+      "id": "browser_password_third_party_001",
+      "input": "Review third-party advertising scripts and CSP on this password-change page.",
+      "expected": "trigger"
+    },
+    {
+      "id": "web_html_001",
+      "input": "Review this React diff for XSS risk in the rich text renderer.",
+      "expected": "trigger"
+    },
+    {
+      "id": "web_upload_001",
+      "input": "Review file upload validation, storage permissions, and download access.",
+      "expected": "trigger"
+    },
+    {
+      "id": "web_outbound_001",
+      "input": "Review the outbound destination controls for this URL preview service.",
+      "expected": "trigger"
+    },
+    {
+      "id": "django_csrf_001",
+      "input": "Check CSRF protection for these Django views using session cookies.",
+      "expected": "trigger"
     }
   ],
   "negative": [

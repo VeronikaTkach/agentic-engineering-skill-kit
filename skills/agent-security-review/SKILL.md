@@ -11,6 +11,7 @@ Use this skill when a task or diff touches:
 
 - authentication or authorization
 - untrusted input reaching queries, HTML rendering, outbound requests, or file handling
+- browser security controls, third-party scripts on sensitive pages, or private browser cache
 - business rules that must hold across retries or concurrent writes
 - user data or sensitive data
 - secrets, tokens, credentials, or environment variables
@@ -57,6 +58,8 @@ Negative triggers:
 4. Read `references/security-review-checklist.md` for the baseline review.
 5. Read `references/auth-data.md` for auth, authorization, PII, secrets, and database safety.
 6. For security-sensitive web application changes, read [web application security](references/web-app-security.md) and apply only the checks relevant to the changed code.
+   - Read [browser security](references/browser-security.md) for third-party scripts, CSP, cookie-authenticated requests, browser credentials, or private browser cache.
+   - Read [Django security](references/django-security.md) when the changed security-sensitive path uses Django or Django REST Framework.
 7. Read `references/agent-tool-security.md` for MCP, tools, sandboxes, and agent permissions.
 8. Read `references/high-risk-actions.md` when production, data deletion, communications, payments, or permission changes are involved.
 9. Check dependency and package risk.
@@ -165,6 +168,8 @@ If there are no security findings, say so clearly and list residual risk.
 - `references/security-review-checklist.md`
 - `references/auth-data.md`
 - `references/web-app-security.md`
+- `references/browser-security.md`
+- `references/django-security.md`
 - `references/agent-tool-security.md`
 - `references/high-risk-actions.md`
 

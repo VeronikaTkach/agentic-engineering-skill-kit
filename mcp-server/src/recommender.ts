@@ -37,7 +37,13 @@ const ROUTING_RULES: Array<{ skillId: string; phrases: string[] }> = [
   { skillId: "browser-test-cases", phrases: ["browser test case", "test-cases.json"] },
   { skillId: "typescript-code-review", phrases: ["typescript review", "type safety"] },
   { skillId: "code-review", phrases: ["pull request", "pr review", "merge readiness"] },
-  { skillId: "agent-security-review", phrases: ["security", "authorization", "auth", "secrets", "pii"] },
+  {
+    skillId: "agent-security-review",
+    phrases: [
+      "security", "authorization", "auth", "secrets", "pii", "unsafe permissions",
+      "xss", "ssrf", "csrf", "csp", "file upload", "outbound destination", "third-party scripts",
+    ],
+  },
   { skillId: "mcp-tool-consumption", phrases: ["mcp", "model context protocol", "tool server"] },
   { skillId: "observability-rules", phrases: ["observability", "tracing", "audit log", "telemetry"] },
   { skillId: "a2a-agent-design", phrases: ["a2a", "agent card", "multi-agent"] },
@@ -45,12 +51,16 @@ const ROUTING_RULES: Array<{ skillId: string; phrases: string[] }> = [
   { skillId: "agentic-commerce-rules", phrases: ["agentic commerce", "payment", "checkout", "purchase"] },
 ];
 
+const SECURITY_SKILL_ID = "agent-security-review";
+const SECURITY_REVIEW_INTENT = /\b(?:security (?:code )?(?:review|audit|assessment|check)|(?:review|audit|check)\b[^.!?]{0,80}\b(?:security|vulnerabilities|xss|ssrf|csrf|csp))\b|(?:ревью|аудит|провер\S*)[^.!?]{0,80}(?:безопасност|уязвимост)/iu;
+
 export function recommendSkills(
   task: string,
   skills: ISkillMetadata[],
   limit: number,
 ): ISkillRecommendation[] {
   const normalizedTask = normalize(task);
+  const securityReviewRequested = SECURITY_REVIEW_INTENT.test(normalizedTask);
   const taskTokens = tokenize(normalizedTask);
   const ruleBonus = new Map<string, string[]>();
 
@@ -58,11 +68,22 @@ export function recommendSkills(
     const matched = rule.phrases.filter((phrase) => normalizedTask.includes(phrase));
     if (matched.length > 0) ruleBonus.set(rule.skillId, matched);
   }
+  if (securityReviewRequested) {
+    ruleBonus.set(SECURITY_SKILL_ID, ["explicit security review", ...(ruleBonus.get(SECURITY_SKILL_ID) ?? [])]);
+  }
 
   return skills
+    .filter((skill) => skill.id !== SECURITY_SKILL_ID || ruleBonus.has(SECURITY_SKILL_ID))
     .map((skill) => scoreSkill(skill, taskTokens, ruleBonus.get(skill.id) ?? []))
     .filter((result) => result.score > 0)
-    .sort((left, right) => right.score - left.score || left.id.localeCompare(right.id))
+    .sort((left, right) => {
+      if (securityReviewRequested) {
+        const securityPriority = Number(right.id === SECURITY_SKILL_ID) -
+          Number(left.id === SECURITY_SKILL_ID);
+        if (securityPriority !== 0) return securityPriority;
+      }
+      return right.score - left.score || left.id.localeCompare(right.id);
+    })
     .slice(0, limit);
 }
 

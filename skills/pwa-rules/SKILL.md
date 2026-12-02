@@ -33,6 +33,7 @@ Do not use this skill for ordinary React UI changes with no installability, serv
 4. Define the PWA goal: installable shell, offline read mode, offline writes, push notifications, or full app resilience.
 5. Choose a cache strategy per asset/data type.
 6. Define what must never be cached.
+   - Use `agent-security-review` and its `references/browser-security.md` when caching private or authenticated responses or changing cache isolation or cleanup on logout or account switch.
 7. Define offline, stale data, and app update UX.
 8. Add tests and manual checks that match the risk.
 9. Run build and PWA checks where available.

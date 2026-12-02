@@ -55,6 +55,16 @@
       "id": "django_csrf_001",
       "input": "Check CSRF protection for these Django views using session cookies.",
       "expected": "trigger"
+    },
+    {
+      "id": "private_pwa_cache_001",
+      "input": "Review this PWA cache change for private account responses that could remain after logout or account switching.",
+      "expected": "trigger"
+    },
+    {
+      "id": "browser_token_storage_001",
+      "input": "Review the security of storing refresh tokens in browser localStorage.",
+      "expected": "trigger"
     }
   ],
   "negative": [

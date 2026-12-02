@@ -60,7 +60,7 @@ Negative triggers:
 6. For security-sensitive web application changes, read [web application security](references/web-app-security.md) and apply only the checks relevant to the changed code.
    - Read [browser security](references/browser-security.md) for third-party scripts, CSP, cookie-authenticated requests, browser credentials, or private browser cache.
    - Read [Django security](references/django-security.md) when the changed security-sensitive path uses Django or Django REST Framework.
-7. Read `references/agent-tool-security.md` for MCP, tools, sandboxes, and agent permissions.
+7. Read `references/agent-tool-security.md` only when the change involves agents, MCP, tool execution, sandboxing, or tool permissions.
 8. Read `references/high-risk-actions.md` when production, data deletion, communications, payments, or permission changes are involved.
 9. Check dependency and package risk.
 10. Check high-risk actions for human approval and Vibe Diff.
@@ -81,51 +81,6 @@ Trust must be continuously earned through:
 - audit logs
 - observability
 - rollback or circuit breaker paths
-
-## Review Checklist
-
-## Authentication
-
-- Is the caller authenticated?
-- Is identity taken from trusted auth context?
-- Are tokens short-lived and scoped?
-- Are service-role credentials server-only?
-
-## Authorization
-
-- Is the action allowed for this actor?
-- Is resource ownership checked?
-- Are role checks too broad?
-- Are high-risk operations protected by explicit approval?
-
-## Data Protection
-
-- Are secrets absent from prompts, logs, client code, and source control?
-- Is PII masked or minimized?
-- Are raw database records exposing private fields?
-- Are logs safe enough for production?
-
-## Database and State
-
-- Are destructive actions controlled?
-- Are migrations reversible or staged?
-- Are bulk updates bounded?
-- Are transactions used for atomic writes?
-
-## Agent and Tool Access
-
-- Is tool access scoped to the task?
-- Are MCP servers trusted or audited?
-- Can a tool call exfiltrate data?
-- Is there a policy server or gateway for sensitive tools?
-- Are tool arguments sanitized?
-
-## Runtime Safety
-
-- Is execution sandboxed?
-- Is network egress limited?
-- Are generated scripts isolated?
-- Is there a checkpoint or rollback path?
 
 ## Human Approval
 

@@ -94,9 +94,12 @@ Use this option when your agent client supports the MCP Streamable HTTP transpor
 Available tools:
 
 - `list_skills` - list available skills and metadata.
-- `get_skill` - retrieve a specific skill by id.
+- `get_skill` - retrieve a skill's instructions and its supporting file paths by id.
+- `get_skill_file` - read a listed reference, template, example, or eval file by skill id and relative path.
 - `recommend_skills` - recommend skills for a free-form software task.
 - `get_skill_library_map` - retrieve the library-wide routing map and workflows.
+
+For a PR review, call `get_skill` with `{"id":"code-review"}` first. Follow its workflow and open each required reference with `get_skill_file`, for example `{"id":"code-review","path":"references/pr-review.md"}`.
 
 Example client setup, adapted to your MCP-compatible tool:
 

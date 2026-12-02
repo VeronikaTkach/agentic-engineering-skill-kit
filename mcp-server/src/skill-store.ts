@@ -2,11 +2,12 @@ import { readFile, readdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
-import { SkillIdSchema } from "./schemas.js";
+import { GetSkillFileInputSchema, SkillIdSchema } from "./schemas.js";
 import type { ISkillDetail, ISkillMetadata } from "./types.js";
 
 const DEFAULT_SKILLS_ROOT = fileURLToPath(new URL("../../skills/", import.meta.url));
 const DEFAULT_LIBRARY_MAP = fileURLToPath(new URL("../../skill-library-map.md", import.meta.url));
+const SUPPORT_DIRECTORIES = new Set(["references", "templates", "examples", "evals"]);
 
 const TAG_STOP_WORDS = new Set([
   "and",
@@ -40,9 +41,38 @@ export class SkillStore {
 
   async getSkill(rawId: unknown): Promise<ISkillDetail> {
     const id = SkillIdSchema.parse(rawId);
+    await this.requireSkill(id);
+    const [skill, files] = await Promise.all([this.readSkill(id), this.listSkillFiles(id)]);
+    return { ...skill, files };
+  }
+
+  async getSkillFile(input: unknown): Promise<{ id: string; path: string; content: string }> {
+    const { id, path: file } = GetSkillFileInputSchema.parse(input);
+    await this.requireSkill(id);
+    const files = await this.listSkillFiles(id);
+    if (!files.includes(file)) throw new Error(`Skill file not found: ${file}`);
+    const content = await readFile(path.join(this.skillsRoot, id, file), "utf8");
+    return { id, path: file, content };
+  }
+
+  private async requireSkill(id: string): Promise<void> {
     const knownIds = await this.listSkillIds();
     if (!knownIds.includes(id)) throw new Error(`Skill not found: ${id}`);
-    return this.readSkill(id);
+  }
+
+  private async listSkillFiles(id: string): Promise<string[]> {
+    const skillDir = path.join(this.skillsRoot, id);
+    const entries = await readdir(skillDir, { withFileTypes: true });
+    const groups = await Promise.all(entries
+      .filter((entry) => entry.isDirectory() && SUPPORT_DIRECTORIES.has(entry.name))
+      .map(async (directory) => {
+        const files = await readdir(path.join(skillDir, directory.name), { withFileTypes: true });
+        return files
+          .filter((file) => file.isFile())
+          .map((file) => `${directory.name}/${file.name}`)
+          .filter((file) => GetSkillFileInputSchema.shape.path.safeParse(file).success);
+      }));
+    return groups.flat().sort();
   }
 
   async getLibraryMap(): Promise<string> {
@@ -57,7 +87,7 @@ export class SkillStore {
       .sort();
   }
 
-  private async readSkill(id: string): Promise<ISkillDetail> {
+  private async readSkill(id: string): Promise<Omit<ISkillDetail, "files">> {
     const markdown = await readFile(path.join(this.skillsRoot, id, "SKILL.md"), "utf8");
     const { frontmatter, body } = splitFrontmatter(markdown);
     const name = typeof frontmatter.name === "string" ? frontmatter.name : id;

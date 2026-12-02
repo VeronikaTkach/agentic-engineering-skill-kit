@@ -7,6 +7,7 @@ export interface ISkillMetadata {
 
 export interface ISkillDetail extends ISkillMetadata {
   content: string;
+  files: string[];
 }
 
 export interface ISkillRecommendation {

@@ -25,3 +25,29 @@ test("returns the library routing map", async () => {
   assert.match(map, /# Skill Library Map/);
   assert.match(map, /flutter-skill-router/);
 });
+
+test("discovers and reads code review supporting files", async () => {
+  const { files } = await store.getSkill("code-review");
+  assert.deepEqual(files, [
+    "evals/trigger-cases.json",
+    "references/pr-review.md",
+    "references/risk-routing.md",
+    "templates/pr-review-output.md",
+  ]);
+  for (const path of files) {
+    const file = await store.getSkillFile({ id: "code-review", path });
+    assert.equal(file.path, path);
+    assert.ok(file.content.trim());
+  }
+});
+
+test("rejects paths outside the skill's listed files", async () => {
+  const id = "code-review";
+  for (const path of ["../SKILL.md", "references/../../README.md", "/etc/passwd", "references\\pr-review.md"]) {
+    await assert.rejects(() => store.getSkillFile({ id, path }));
+  }
+  await assert.rejects(
+    () => store.getSkillFile({ id, path: "references/backend-review.md" }),
+    /Skill file not found/,
+  );
+});

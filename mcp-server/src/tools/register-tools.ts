@@ -3,9 +3,11 @@ import { z } from "zod";
 import { logToolCall } from "../logging.js";
 import { recommendSkills } from "../recommender.js";
 import {
+  GetSkillFileInputSchema,
   GetSkillInputSchema,
   RecommendSkillsInputSchema,
   SkillDetailSchema,
+  SkillFileSchema,
   SkillMetadataSchema,
   SkillRecommendationSchema,
 } from "../schemas.js";
@@ -46,7 +48,7 @@ export function registerTools(server: McpServer): void {
     {
       title: "Get Skill",
       description:
-        "Get one skill's metadata and SKILL.md instruction body by its kebab-case id. Use list_skills to discover ids. Read-only.",
+        "Get a skill's instructions and available supporting file paths. Follow the instructions and use get_skill_file with the same id to read referenced files. Use list_skills to discover ids. Read-only.",
       inputSchema: GetSkillInputSchema.shape,
       outputSchema: SkillDetailSchema.shape,
     },
@@ -66,6 +68,35 @@ export function registerTools(server: McpServer): void {
         };
       } catch (error) {
         logToolCall("get_skill", { durationMs: Date.now() - startedAt, success: false });
+        return toolError(error);
+      }
+    },
+  );
+
+  server.registerTool(
+    "get_skill_file",
+    {
+      title: "Get Skill File",
+      description:
+        "Read a supporting file listed by get_skill for the same skill id, such as references/pr-review.md. Read-only.",
+      inputSchema: GetSkillFileInputSchema.shape,
+      outputSchema: SkillFileSchema.shape,
+    },
+    async (args) => {
+      const startedAt = Date.now();
+      try {
+        const file = await skillStore.getSkillFile(args);
+        logToolCall("get_skill_file", {
+          durationMs: Date.now() - startedAt,
+          success: true,
+          skillId: file.id,
+        });
+        return {
+          content: [{ type: "text" as const, text: JSON.stringify(file) }],
+          structuredContent: file,
+        };
+      } catch (error) {
+        logToolCall("get_skill_file", { durationMs: Date.now() - startedAt, success: false });
         return toolError(error);
       }
     },

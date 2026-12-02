@@ -1,6 +1,6 @@
 ---
 name: agent-security-review
-description: Review agentic, backend, database, MCP/tool, and automation changes for security risks, authorization gaps, secrets, dependency risk, unsafe tool access, high-risk actions, and Effective Trust controls. Use as a security gate, not a general code review.
+description: Review web application, backend, database, MCP/tool, and agent automation changes for security risks, including untrusted input, authorization gaps, secrets, dependency risk, and unsafe actions or permissions. Use as a security gate, not a general code review.
 ---
 
 # Agent Security Review
@@ -10,6 +10,8 @@ description: Review agentic, backend, database, MCP/tool, and automation changes
 Use this skill when a task or diff touches:
 
 - authentication or authorization
+- untrusted input reaching queries, HTML rendering, outbound requests, or file handling
+- business rules that must hold across retries or concurrent writes
 - user data or sensitive data
 - secrets, tokens, credentials, or environment variables
 - database writes, deletes, migrations, or bulk updates
@@ -54,11 +56,12 @@ Negative triggers:
 3. Identify actions: read, write, delete, deploy, send, pay, publish, permission change.
 4. Read `references/security-review-checklist.md` for the baseline review.
 5. Read `references/auth-data.md` for auth, authorization, PII, secrets, and database safety.
-6. Read `references/agent-tool-security.md` for MCP, tools, sandboxes, and agent permissions.
-7. Read `references/high-risk-actions.md` when production, data deletion, communications, payments, or permission changes are involved.
-8. Check dependency and package risk.
-9. Check high-risk actions for human approval and Vibe Diff.
-10. Report findings first, ordered by severity.
+6. For security-sensitive web application changes, read [web application security](references/web-app-security.md) and apply only the checks relevant to the changed code.
+7. Read `references/agent-tool-security.md` for MCP, tools, sandboxes, and agent permissions.
+8. Read `references/high-risk-actions.md` when production, data deletion, communications, payments, or permission changes are involved.
+9. Check dependency and package risk.
+10. Check high-risk actions for human approval and Vibe Diff.
+11. Report findings first, ordered by severity.
 
 ## Security Model
 
@@ -161,6 +164,7 @@ If there are no security findings, say so clearly and list residual risk.
 
 - `references/security-review-checklist.md`
 - `references/auth-data.md`
+- `references/web-app-security.md`
 - `references/agent-tool-security.md`
 - `references/high-risk-actions.md`
 

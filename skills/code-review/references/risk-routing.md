@@ -34,7 +34,7 @@ Use `testing-patterns` when:
 
 ## Security Sensitive
 
-Use a security review when the diff includes:
+Use `agent-security-review` when the diff changes security-sensitive behavior, such as:
 
 - authentication
 - authorization
@@ -42,6 +42,9 @@ Use a security review when the diff includes:
 - payments
 - user data
 - external API calls
+- untrusted input used in database queries or HTML rendering
+- user-influenced outbound destinations or file uploads
+- business rules enforced across retries or concurrent writes
 - MCP/tool execution
 - production deployment
 - destructive actions

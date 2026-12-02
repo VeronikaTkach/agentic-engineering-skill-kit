@@ -51,7 +51,7 @@ Route to:
 - `typescript-code-review` for TypeScript, React, NestJS, Prisma code correctness.
 - `database-design-rules` for schema, migration, index, and data integrity changes.
 - `testing-patterns` for missing or weak test coverage.
-- `agent-security-review` in the future for auth, secrets, MCP/tooling, payments, or high-risk operations.
+- `agent-security-review` for auth, secrets, MCP/tooling, payments, or high-risk operations.
 
 Note: `staged-review` is not a routing target — it is a **sibling entry mode** reached
 by the step‑1 handoff, and it routes into the same specialized skills above.

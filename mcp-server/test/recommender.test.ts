@@ -52,3 +52,18 @@ test("keeps ordinary React layout review routed to frontend rules", async () => 
   assert.equal(recommendations[0]?.id, "react-enterprise-rules");
   assert.ok(!recommendations.some(({ id }) => id === "agent-security-review"));
 });
+
+test("distinguishes independent, quick, and staged PR reviews", async () => {
+  const skills = await store.listSkills();
+  for (const [task, expected] of [
+    ["Проведи независимое ревью PR, проверь смежное влияние и сохрани Markdown-отчёт", "pr-impact-review"],
+    ["Проведи независимое ревью ПР", "pr-impact-review"],
+    ["Review this pull request for downstream impact on API consumers", "pr-impact-review"],
+    ["Independently review this pull request and trace its consumers", "pr-impact-review"],
+    ["Independent review of this base/head diff", "pr-impact-review"],
+    ["Quick PR review for merge readiness", "code-review"],
+    ["Проведи поэтапное ревью PR с паузой после каждого раздела", "staged-review"],
+  ]) {
+    assert.equal(recommendSkills(task, skills, 1)[0]?.id, expected, task);
+  }
+});

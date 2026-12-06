@@ -53,6 +53,9 @@ const ROUTING_RULES: Array<{ skillId: string; phrases: string[] }> = [
 
 const SECURITY_SKILL_ID = "agent-security-review";
 const SECURITY_REVIEW_INTENT = /\b(?:security (?:code )?(?:review|audit|assessment|check)|(?:review|audit|check)\b[^.!?]{0,80}\b(?:security|vulnerabilities|xss|ssrf|csrf|csp))\b|(?:ревью|аудит|провер\S*)[^.!?]{0,80}(?:безопасност|уязвимост)/iu;
+const STAGED_REVIEW_INTENT = /\b(?:staged-review|(?:staged|step-by-step) review|pause after each (?:section|stage))\b|поэтапн\p{L}*\s+(?:ревью|проверк)|пауз\p{L}* после каждого (?:раздела|этапа)/iu;
+const PR_REVIEW_TARGET = /\b(?:pr|mr|pull request|merge request|base[- ]head)\b|(?:^|[^\p{L}\p{N}])(?:пр|мр)(?=$|[^\p{L}\p{N}])/iu;
+const INDEPENDENT_REVIEW_INTENT = /\b(?:independent(?:ly)?|impact review|downstream impact|affected consumers|related[- ]file impact)\b|независим\p{L}*|смежн\p{L}* влияни|влияни\p{L}* на потребител/iu;
 
 export function recommendSkills(
   task: string,
@@ -61,6 +64,12 @@ export function recommendSkills(
 ): ISkillRecommendation[] {
   const normalizedTask = normalize(task);
   const securityReviewRequested = SECURITY_REVIEW_INTENT.test(normalizedTask);
+  const reviewMode = STAGED_REVIEW_INTENT.test(normalizedTask)
+    ? "staged-review"
+    : /\bpr-impact-review\b/.test(normalizedTask) ||
+        (PR_REVIEW_TARGET.test(normalizedTask) && INDEPENDENT_REVIEW_INTENT.test(normalizedTask))
+      ? "pr-impact-review"
+      : undefined;
   const taskTokens = tokenize(normalizedTask);
   const ruleBonus = new Map<string, string[]>();
 
@@ -71,9 +80,11 @@ export function recommendSkills(
   if (securityReviewRequested) {
     ruleBonus.set(SECURITY_SKILL_ID, ["explicit security review", ...(ruleBonus.get(SECURITY_SKILL_ID) ?? [])]);
   }
+  if (reviewMode) ruleBonus.set(reviewMode, ["explicit review mode"]);
 
   return skills
     .filter((skill) => skill.id !== SECURITY_SKILL_ID || ruleBonus.has(SECURITY_SKILL_ID))
+    .filter((skill) => skill.id !== "pr-impact-review" || reviewMode === skill.id)
     .map((skill) => scoreSkill(skill, taskTokens, ruleBonus.get(skill.id) ?? []))
     .filter((result) => result.score > 0)
     .sort((left, right) => {
@@ -81,6 +92,10 @@ export function recommendSkills(
         const securityPriority = Number(right.id === SECURITY_SKILL_ID) -
           Number(left.id === SECURITY_SKILL_ID);
         if (securityPriority !== 0) return securityPriority;
+      }
+      if (reviewMode) {
+        const modePriority = Number(right.id === reviewMode) - Number(left.id === reviewMode);
+        if (modePriority !== 0) return modePriority;
       }
       return right.score - left.score || left.id.localeCompare(right.id);
     })

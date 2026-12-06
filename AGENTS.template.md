@@ -60,7 +60,9 @@ Use the narrowest relevant skill:
 - `testing-patterns` for unit, integration, e2e, Playwright, and regression test strategy.
 - `browser-test-cases` for `.claude/test-cases.json` browser scenario execution and analysis.
 - `typescript-code-review` for focused TypeScript code review.
-- `code-review` for PR-level review and merge readiness.
+- `code-review` for quick PR triage and merge readiness.
+- `staged-review` for complex reviews with feedback checkpoints.
+- `pr-impact-review` for independent PR review, downstream impact, and a consolidated report.
 - `agent-security-review` for auth, secrets, sensitive data, MCP/tools, production actions.
 - `mcp-tool-consumption` for MCP adoption, debugging, permissions, and tool governance.
 - `observability-rules` for traces, audit logs, cost, eval telemetry, and debugging.
@@ -82,7 +84,7 @@ For new features:
 8. Use `typescript-code-review` for TypeScript changes; do not apply it to Dart code.
 9. Use `frontend-production-review` for senior web frontend production reviews.
 10. Use `agent-security-review` when sensitive data, permissions, tools, production, or external actions are involved.
-11. Use `code-review` before merge.
+11. Choose the PR review mode from the skill library map before merge.
 
 ## Guardrails
 

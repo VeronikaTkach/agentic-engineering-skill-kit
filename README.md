@@ -2,7 +2,7 @@
 
 A portable, production-minded skill library for AI coding agents.
 
-The kit combines 31 focused skills, a routing map, project instructions, review workflows, and a public read-only MCP server. It covers planning, TypeScript, React, Next.js, Astro, PWA, Flutter, NestJS, PostgreSQL, Prisma, testing, browser validation, security, observability, MCP, A2A, A2UI, agentic commerce, and technical SEO.
+The kit combines 32 focused skills, a routing map, project instructions, review workflows, and a public read-only MCP server. It covers planning, TypeScript, React, Next.js, Astro, PWA, Flutter, NestJS, PostgreSQL, Prisma, testing, browser validation, security, observability, MCP, A2A, A2UI, agentic commerce, and technical SEO.
 
 ## Choose Your Setup
 
@@ -35,7 +35,7 @@ For implementation work, keeping the kit inside the project is the most predicta
 | Flutter | `flutter-skill-router` plus 10 focused architecture, layout, data, routing, localization, preview, and testing skills |
 | Backend and data | `nestjs-backend-rules`, `database-design-rules` |
 | Testing and browser validation | `testing-patterns`, `browser-test-cases` |
-| Review | `typescript-code-review`, `frontend-production-review`, `staged-review`, `code-review`, `agent-security-review` |
+| Review | `typescript-code-review`, `frontend-production-review`, `staged-review`, `code-review`, `pr-impact-review`, `agent-security-review` |
 | Agent systems | `mcp-tool-consumption`, `observability-rules`, `a2a-agent-design`, `a2ui-patterns`, `agentic-commerce-rules` |
 | SEO | `music-artist-landing-seo` |
 
@@ -77,7 +77,7 @@ agent-skill-kit/skills/<skill-name>/SKILL.md
 
 ## Public MCP Server
 
-The skill library is available through an independent, public, read-only MCP Skill Server. The deployed server currently exposes all 31 skills from `main`:
+The skill library is available through an independent, public, read-only MCP Skill Server. The deployed server serves the skills bundled from `main`.
 
 ```text
 https://agentic-engineering-skill-kit-mcp.onrender.com/mcp
@@ -99,7 +99,7 @@ Available tools:
 - `recommend_skills` - recommend skills for a free-form software task.
 - `get_skill_library_map` - retrieve the library-wide routing map and workflows.
 
-For a PR review, call `get_skill` with `{"id":"code-review"}` first. Follow its workflow and open each required reference with `get_skill_file`, for example `{"id":"code-review","path":"references/pr-review.md"}`.
+For quick PR triage, call `get_skill` with `{"id":"code-review"}`. For an independent review that traces downstream impact and produces a Markdown report, use `{"id":"pr-impact-review"}`. Open any supporting files through `get_skill_file`.
 
 Example client setup, adapted to your MCP-compatible tool:
 
@@ -257,7 +257,7 @@ For new features:
 8. Use `typescript-code-review` for TypeScript, not Dart.
 9. Use `frontend-production-review` for senior web frontend production reviews.
 10. Use `agent-security-review` when sensitive data, permissions, tools, production, or external actions are involved.
-11. Use `code-review` before merge.
+11. Choose the PR review mode before merge. Use `code-review` for triage, `staged-review` for feedback checkpoints, or `pr-impact-review` for independent impact analysis.
 
 ## Flutter and Dart Upstream
 

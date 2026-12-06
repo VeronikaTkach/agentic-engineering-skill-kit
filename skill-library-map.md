@@ -301,7 +301,7 @@ Best for:
 
 ### code-review
 
-Use for PR-level review and merge readiness.
+Use for quick PR triage and merge readiness.
 
 Best for:
 
@@ -312,6 +312,14 @@ Best for:
 - routing to specialized review skills
 
 ## Security Review
+
+### staged-review
+
+Use for complex reviews that need checkpoints and feedback between sections.
+
+### pr-impact-review
+
+Use for independent PR, MR, or base/head review when the task calls for tracing changes to related code and consumers. Record the reviewed commits, run checks that match the risk, and deliver a consolidated Markdown report.
 
 ### agent-security-review
 
